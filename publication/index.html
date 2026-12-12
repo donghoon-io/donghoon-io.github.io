@@ -16,23 +16,17 @@ description: Publication list of Donghoon Shin
   #publication-tag-{{ type | replace: ' / ', '' }}:checked ~ .publication-filter-row .publication-tag-label#publication-label-{{ type | replace: ' / ', '' }},
   {% endfor %}
   #publication-tag-all:checked ~ .publication-filter-row .publication-tag-label#publication-label-all {
-    background-color: rgb(var(--surface-alt)/0.75);
-    border-color: rgb(var(--ink) / 0.4);
-    color: rgb(var(--ink));
+    text-decoration-line: underline !important;
+    color: rgb(var(--ink)) !important;
+    font-weight: 350 !important;
   }
 
   {% for type in category.types %}
-  #publication-tag-all:checked ~ #publications > #{{ type | replace: ' / ', '' }} > .publication-item:not(.publication-item), #publications > .div:not(.div) {
+  #publication-tag-{{ type | replace: ' / ', '' }}:checked ~ #publications .publication-item:not(.publication-tag-{{ type | replace: ' / ', '' }}) {
     display: none !important;
   }
-  #publication-tag-{{ type | replace: ' / ', '' }}:checked ~ #publications > .div:not(.{{ type | replace: ' / ', '' }}) {
-    display: none !important;
-  }
-  {% endfor %}
-
-  {% for type in category.types %}
-  #publication-tag-{{ type | replace: ' / ', '' }}:checked ~ #publications > .publication-item:not(.publication-tag-{{ type | replace: ' / ', '' }}) {
-    display: none !important;
+  #publication-tag-{{ type | replace: ' / ', '' }}:checked ~ #publications .publication-item:not(:has(~ .publication-tag-{{ type | replace: ' / ', '' }})) {
+    border-bottom: 0;
   }
   {% endfor %}
 </style>
@@ -43,7 +37,7 @@ description: Publication list of Donghoon Shin
   </div>
   <div class="flex gap-16 mt-4 pb-12 flex-col md:flex-row">
     <aside class="w-32 shrink-0 relative hidden md:block">
-        <div class="publication-year-nav sticky top-12 mt-[3.8rem] border-l border-ink-400/30 pl-5 flex flex-col gap-4">
+        <div class="publication-year-nav sticky top-12 mt-[3.8rem] flex flex-col items-start gap-4">
             {% for year in publications %}
             <a href="#{{ year.name }}" class="publication-year-link{% if forloop.first %} is-active{% endif %} text-sm transition-colors" data-year-link="{{ year.name }}">{{ year.name }}</a>
             {% endfor %}
@@ -65,9 +59,10 @@ description: Publication list of Donghoon Shin
         <meta itemprop="name" content="Publications by Donghoon Shin">
         {% assign publication_position = 0 %}
         {% for pub in publications %}
-        <div class="mb-3 w-full publication-year-section {% unless forloop.first %}mt-5{% endunless %}" id="{{ pub.name }}" data-publication-year="{{ pub.name }}">
+        <div class="mb-2 w-full publication-year-section {% unless forloop.first %}mt-5{% endunless %}" id="{{ pub.name }}" data-publication-year="{{ pub.name }}">
           <p class="publication-year">{{ pub.name }}</p>
         </div>
+        <div class="publication-year-items">
         {% assign pub_items_sorted = pub.items | sort: "month" | reverse %}
         {% for paper in pub_items_sorted %}
         {% assign publication_type = paper.publication_type | default: "full-paper" %}
@@ -124,6 +119,7 @@ description: Publication list of Donghoon Shin
           </div>
       </div>
         {% endfor %}
+        </div>
         {% endfor %}
       </div>
     </div>

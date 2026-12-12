@@ -42,7 +42,7 @@ html {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  background-color: rgb(var(--surface-alt)) !important
+  background-color: var(--background-primary-color) !important;
 }
 
 img, a {
@@ -121,10 +121,9 @@ h4 {
   font-weight: 500 !important;
   text-transform: uppercase !important;
   color: rgb(var(--ink) / 0.56) !important;
-  border-bottom-width: 1px;
-  border-color: rgb(var(--ink) / 0.3);
+  border-bottom: 0;
   padding-bottom: 5px;
-  letter-spacing: .1em;
+  letter-spacing: normal;
 
 }
 .subsection-title {
@@ -133,8 +132,10 @@ h4 {
 
 .page-title {
   font-family: var(--font-family);
-  font-size: 1.2rem !important;
-  font-weight: 400;
+  font-size: .95rem !important;
+  font-weight: 500;
+  color: rgb(var(--ink)) !important;
+  text-transform: uppercase;
 
 }
 
@@ -239,8 +240,12 @@ h4 {
 }
 
 /* footer */
-footer {
-    background-color: rgb(var(--surface-alt)) !important;
+.footer-container::before {
+  content: "";
+  display: block;
+  width: 20px;
+  border-top: 1px solid #000;
+  margin-bottom: 12px;
 }
 
 .footer-text {

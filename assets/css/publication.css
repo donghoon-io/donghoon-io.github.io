@@ -1,38 +1,38 @@
 /* publication main */
 
 .publication-category {
-  font-size: .85rem !important;
   cursor: pointer;
   position: relative;
   display: inline-flex;
   align-items: center;
   text-decoration: none !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: color 0.2s ease, font-weight 0.18s ease;
 }
 .publication-year {
-  font-weight: 300;
-  font-size: 1rem;
+  font-weight: 350;
+  font-size: .95rem;
   opacity: .3;
   margin: 1.75rem 0 0.9rem 0 !important;
 }
 
 .publication-year-link {
-  color: rgb(var(--ink) / 0.5);
-  font-weight: 300;
+  color: rgb(var(--ink) / 0.5) !important;
+  font-weight: 350 !important;
   font-size: .8rem !important;
   display: inline-block;
-  transition: color 0.18s ease, text-shadow 0.18s ease;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.18s ease;
 }
 
 .publication-year-link:hover {
-  color: rgb(var(--ink));
-  text-shadow: 0 0 0.01px currentColor, 0 0 0.01px currentColor;
-  font-weight: 300 !important;
+  color: rgb(var(--ink) / 0.8) !important;
+  font-weight: 350 !important;
 }
 
 .publication-year-link.is-active {
-  color: rgb(var(--ink));
-  font-weight: 500;
+  color: rgb(var(--ink)) !important;
+  text-decoration-line: underline !important;
 }
 
 .publication-list {
@@ -72,16 +72,19 @@
 
 .publication-tag-label {
   padding: 2px 6px !important;
-  border: 1px solid rgb(var(--ink) / 0.26);
-  border-radius: 4px;
-  font-size: .75rem !important;
-  color: rgb(var(--ink) / 0.72);
+  border: 0;
+  border-radius: 0;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  font-size: .8rem !important;
+  font-weight: 350 !important;
+  color: rgb(var(--ink) / 0.5) !important;
   background-color: transparent;
 }
 
 .publication-filter-row .publication-tag-label:hover {
-  border-color: rgb(var(--ink) / 0.45);
-  color: rgb(var(--ink));
+  color: rgb(var(--ink) / 0.8) !important;
+  font-weight: 500 !important;
 }
 
 #publications {
@@ -94,11 +97,15 @@
 
 .publication-item {
   position: relative;
-  padding-bottom: 0.8rem;
-  background-color: rgb(var(--surface-alt));
-  padding: .9rem 1rem;
-  border: 1px solid rgb(var(--ink) / 0.08) !important;
-  margin-top: 1rem;
+  background-color: transparent;
+  padding: 1.1rem 0;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--ink) / 0.12);
+  margin-top: 0;
+}
+
+.publication-item:last-child {
+  border-bottom: 0;
 }
 
 .publication-title-row {
@@ -107,8 +114,8 @@
 }
 
 .publication-title {
-  font-weight: 400 !important;
-  font-size: .84rem !important;
+  font-weight: 350 !important;
+  font-size: .85rem !important;
   line-height: 1.1 !important;
   font-family: var(--font-family);
 }
@@ -163,12 +170,12 @@
 }
 
 .publication-cofirst {
-  font-size: .75rem
+  font-size: .78rem
 }
 
 .publication-note {
   font-weight: 200;
-  font-size: .75rem
+  font-size: .78rem
 }
 
 .publication-venue {
@@ -180,19 +187,19 @@
   margin-bottom: 0.5rem !important;
 }
 .publication-metadata {
-  font-size: .75rem;
+  font-size: .78rem;
   margin-top: 0.2rem !important;
   display: flex;
   gap: 1rem;
 }
 .publication-metadata > a {
   color: rgb(var(--ink)) !important;
-  font-weight: 350 !important;
+  font-weight: 250 !important;
   display: inline-flex;
   align-items: center;
 }
 .publication-metadata > a:hover {
-  font-weight: 500 !important;
+  font-weight: 450 !important;
 }
 
 .publication-item > p:has(.publication-venue) {
@@ -254,7 +261,7 @@
 }
 
 .publication-detail-title {
-  font-weight: 400 !important;
+  font-weight: 350 !important;
   font-size: 1.1rem !important;
   font-family: var(--font-family);
 }
