@@ -110,7 +110,7 @@
 
 .publication-title-row {
   display: block;
-  margin-bottom: 0.25rem !important;
+  margin-bottom: 0.3125rem !important;
 }
 
 .publication-title {
@@ -154,7 +154,7 @@
 .publication-author-list {
   font-weight: 200 !important;
   font-size: .8rem !important;
-  margin-bottom: 0 !important;
+  margin-bottom: .1875rem !important;
 }
 
 .publication-featured-author {
@@ -184,7 +184,7 @@
 }
 
 .publication-venue-row {
-  margin-bottom: 0.5rem !important;
+  margin-bottom: 0.5625rem !important;
 }
 .publication-metadata {
   font-size: .78rem;
