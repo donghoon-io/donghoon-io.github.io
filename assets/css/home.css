@@ -325,7 +325,7 @@ a:hover .affiliation-logo {
 
 .home-title {
   padding: 0.2rem 0;
-  font-family: var(--font-family);
+  font-family: var(--font-heading);
   font-size: 1.2rem !important;
   font-weight: 500 !important;
 }
