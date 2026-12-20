@@ -98,7 +98,7 @@
 .publication-item {
   position: relative;
   background-color: transparent;
-  padding: 1.1rem 0;
+  padding: .9rem 0;
   border: 0;
   border-bottom: 1px solid rgb(var(--ink) / 0.12);
   margin-top: 0;
@@ -154,7 +154,7 @@
 .publication-author-list {
   font-weight: 200 !important;
   font-size: .8rem !important;
-  margin-bottom: .1875rem !important;
+  margin-bottom: .3125rem !important;
 }
 
 .publication-featured-author {
